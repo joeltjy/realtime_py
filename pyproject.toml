@@ -20,10 +20,18 @@ classifiers = [
 ]
 license = {text = "MIT"}
 dependencies = [
-  "typer",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "PySide6",
+  "python-rtmidi",
   "rich",
+  "scikit-learn",
+  "scipy",
+  "torch",
+  "typer",
 ]
-requires-python = ">= 3.12"
+requires-python = ">= 3.11"
 
 [dependency-groups]
 dev = [

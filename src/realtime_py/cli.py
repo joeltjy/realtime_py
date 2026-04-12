@@ -17,5 +17,13 @@ def main() -> None:
     utils.do_something_useful()
 
 
+@app.command()
+def gui() -> None:
+    """Open the PySide desktop UI (data collection ↔ jamming mode)."""
+    from realtime_py.ui import run_application
+
+    raise SystemExit(run_application())
+
+
 if __name__ == "__main__":
     app()

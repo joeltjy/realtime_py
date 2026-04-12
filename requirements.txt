@@ -1,0 +1,10 @@
+matplotlib
+numpy
+pandas
+PySide6
+python-rtmidi
+rich
+scikit-learn
+scipy
+torch
+typer
