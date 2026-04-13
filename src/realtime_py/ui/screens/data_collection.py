@@ -25,13 +25,14 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from realtime_py.data_collection.tokenization_functions import FUNCTIONS
+from realtime_py.utils.tokenization_functions import FUNCTIONS
 from realtime_py.utils.metronome import Metronome
 from realtime_py.utils.midi_input_receiver import MidiInputReceiver
 from realtime_py.utils.midi_ports import list_midi_input_port_names
 from realtime_py.ui import constants
 from realtime_py.ui.widgets.note_on_log import NoteOnLogWidget
-from realtime_py.ui.widgets.piano_roll import BeatClock, PianoRollModel, PianoRollWidget
+from realtime_py.ui.widgets.piano_roll import PianoRollModel, PianoRollWidget
+from realtime_py.utils.beat_clock import BeatClock
 
 
 class DataCollectionScreen(QWidget):

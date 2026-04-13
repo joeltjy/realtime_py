@@ -5,12 +5,12 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass
 
-from PySide6.QtCore import QElapsedTimer
 from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
 from realtime_py.ui import constants
+from realtime_py.utils.beat_clock import BeatClock
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,28 +18,6 @@ class NotePoint:
     note: int
     beat: float
     velocity: int
-
-
-class BeatClock:
-    """Convert wall time into beats using the current BPM."""
-
-    def __init__(self, bpm: int) -> None:
-        self._bpm = max(1, bpm)
-        self._t0 = QElapsedTimer()
-        self._t0.start()
-
-    def reset(self) -> None:
-        self._t0.restart()
-
-    def set_bpm(self, bpm: int) -> None:
-        self._bpm = max(1, bpm)
-
-    def bpm(self) -> int:
-        return self._bpm
-
-    def now_beats(self) -> float:
-        seconds = self._t0.elapsed() / 1000.0
-        return seconds * (self._bpm / 60.0)
 
 
 class PianoRollModel:

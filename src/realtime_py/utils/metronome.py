@@ -9,7 +9,7 @@ import tempfile
 import wave
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QElapsedTimer, QUrl
+from PySide6.QtCore import QObject, QElapsedTimer, Signal, QUrl
 from PySide6.QtMultimedia import QSoundEffect
 
 _click_wav_path: Path | None = None
@@ -48,6 +48,9 @@ def _ensure_click_wav() -> Path:
 
 class Metronome(QObject):
     """Plays clicks on each beat; driven by `tick()` from a shared UI main timer."""
+
+    beat = Signal()
+    """Emitted once per audible click (including the immediate click on ``start()``)."""
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
@@ -91,3 +94,4 @@ class Metronome(QObject):
 
     def _play_click(self) -> None:
         self._sound.play()
+        self.beat.emit()

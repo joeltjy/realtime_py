@@ -8,16 +8,21 @@ from __future__ import annotations
 
 from realtime_py.ui.widgets.note_on_log import FinalizedNoteDict
 
-def amt_tokenize(notes: list[FinalizedNoteDict]) -> list[int]:
+def amt_tokenize(notes: list[FinalizedNoteDict], include_velocity: bool = True) -> list[int]:
     """
     Tokenize the notes into a list of tokens.
+
+    Args:
+        notes: List of finalized notes.
+        include_velocity: Whether to include the velocity in the tokens.
     """
     tokens = []
     for note in notes:
         tokens.append(int(100*note["onset_time_s"]))
         tokens.append(int(100*note["onset_dur_s"]))
         tokens.append(note["note"])
-        tokens.append(note["velocity"])
+        if include_velocity:    
+            tokens.append(note["velocity"])
     return tokens
 
 

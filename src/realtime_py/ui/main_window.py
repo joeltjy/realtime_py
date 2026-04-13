@@ -10,8 +10,8 @@ class MainWindow(QMainWindow):
 
     _DATA_COLLECTION_MIN = (1000, 680)
     _DATA_COLLECTION_DEFAULT = (1280, 820)
-    _JAMMING_MIN = (520, 360)
-    _JAMMING_DEFAULT = (600, 420)
+    _JAMMING_MIN = (800, 480)
+    _JAMMING_DEFAULT = (1000, 640)
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -129,6 +129,20 @@ class MainWindow(QMainWindow):
             QComboBox#tokenizeFunctionCombo:hover {
                 border-color: #5e81ac;
             }
+            QComboBox#jammingModelCombo {
+                background-color: #2e3440;
+                color: #eceff4;
+                border: 1px solid #4c566a;
+                border-radius: 6px;
+                padding: 8px 12px;
+                min-width: 200px;
+            }
+            QComboBox#jammingModelCombo:hover {
+                border-color: #5e81ac;
+            }
+            QComboBox#jammingModelCombo:focus {
+                border-color: #5e81ac;
+            }
             QLineEdit#notesExportFolderEdit {
                 background-color: #2e3440;
                 color: #eceff4;
@@ -202,6 +216,15 @@ class MainWindow(QMainWindow):
                 border-radius: 2px;
             }
             QSplitter#dataCollectionSplitter::handle:horizontal:hover {
+                background-color: #5e81ac;
+            }
+            QSplitter#jammingSplitter::handle:horizontal {
+                width: 6px;
+                background-color: #2b303b;
+                margin: 2px 0;
+                border-radius: 2px;
+            }
+            QSplitter#jammingSplitter::handle:horizontal:hover {
                 background-color: #5e81ac;
             }
             """
